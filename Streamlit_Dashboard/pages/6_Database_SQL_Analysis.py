@@ -26,6 +26,8 @@ try:
 
 
     # Show all database tables
+    
+    cursor = conn.cursor()
     cursor.execute("SHOW TABLES" if db_type == "mysql" else "SELECT name FROM sqlite_master WHERE type='table'")
     tables = [row[0] for row in cursor.fetchall()]
 
