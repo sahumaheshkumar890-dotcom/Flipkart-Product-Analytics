@@ -5,7 +5,7 @@ import sqlite3
 from pathlib import Path
 
 def get_connection():
-    # 1. Pehle MySQL try karo (laptop pe chalega)
+    
     try:
         import mysql.connector
         cfg = st.secrets["mysql"]
@@ -20,9 +20,10 @@ def get_connection():
     except Exception:
         pass
 
-    # 2. Cloud pe MySQL nahi milega, to CSV se SQLite banao
-    project_folder = Path(__file__).resolve().parents[0]
-    csv_files = list(project_folder.rglob("*.csv"))
+    # 2. Cloud Don't search MySQL, CSV to make SQLite 
+        base_folder = Path(__file__).resolve().parents[1]
+    csv_files = list(base_folder.rglob("*.csv")) + list(base_folder.rglob("*.CSV"))
+    csv_files = [p for p in csv_files if ".git" not in str(p)]
     # sabse bada csv hi main data hai
     csv_file = max(csv_files, key=lambda p: p.stat().st_size)
     df = pd.read_csv(csv_file)
