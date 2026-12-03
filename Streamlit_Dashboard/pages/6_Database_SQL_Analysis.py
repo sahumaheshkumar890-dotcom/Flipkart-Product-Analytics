@@ -22,17 +22,11 @@ st.write("Explore database tables and execute read-only SQL queries.")
 # Database connection test
 try:
     conn, db_type = get_connection()
-    if db_type == "mysql":
-    st.success("MySQL Database Connected Successfully!")
-    else:
-    st.success("Showing data from CSV via SQLite")
+    st.success("MySQL Database Connected Successfully!" if db_type == "mysql" else "Showing data from CSV via SQLite")
 
 
     # Show all database tables
-    if db_type == "mysql":
-    cursor.execute("SHOW TABLES")
-    else:
-    cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    cursor.execute("SHOW TABLES" if db_type == "mysql" else "SELECT name FROM sqlite_master WHERE type='table'")
     tables = [row[0] for row in cursor.fetchall()]
 
     st.subheader("Database Tables")
